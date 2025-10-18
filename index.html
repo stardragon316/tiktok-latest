@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Language" content="en" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TikTok Embed (English Version)</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      /* 强制英文化：隐藏中文标签并替换 */
+      span:contains("原创音乐"),
+      span:contains("原聲"),
+      span:contains("原声") {
+        color: transparent !important;
+        position: relative;
+      }
+      span:contains("原创音乐")::after,
+      span:contains("原聲")::after,
+      span:contains("原声")::after {
+        content: "Original Sound";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        font-weight: 500;
+      }
+
+      /* 如果有“关注”、“评论”等中文按钮，也强制替换 */
+      button:contains("关注")::after {
+        content: "Follow";
+        color: #fff;
+      }
+      button:contains("关注") {
+        color: transparent !important;
+      }
+      button:contains("评论")::after {
+        content: "Comments";
+        color: #fff;
+      }
+      button:contains("评论") {
+        color: transparent !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TikTok English embed -->
+    <blockquote
+      class="tiktok-embed"
+      cite="https://www.tiktok.com/@yc.shenshen/video/7562323448442227990?lang=en"
+      data-video-id="7562323448442227990"
+      style="max-width: 605px; min-width: 325px;"
+    >
+      <section>
+        <a
+          target="_blank"
+          title="@yc.shenshen"
+          href="https://www.tiktok.com/@yc.shenshen?refer=embed&lang=en"
+          >@yc.shenshen</a
+        >
+        <p>AI Video • English Version Embed</p>
+      </section>
+    </blockquote>
+
+    <!-- Force TikTok to render in English -->
+    <script>
+      window.tiktokEmbedLang = "en";
+    </script>
+    <script async src="https://www.tiktok.com/embed.js"></script>
+  </body>
+</html>
